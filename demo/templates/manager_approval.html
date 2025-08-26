@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manager Task Approval</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .form-container {
+      margin: 20px auto;
+      width: 60%;
+      max-width: 600px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+    }
+
+    input, button, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .task-list-button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .task-list-button:hover {
+      background-color: #218838;
+    }
+
+    .manager-button {
+    background-color: #007bff;  /* Blue background */
+    color: white;               /* White text */
+    font-size: 16px;            /* Font size */
+    padding: 12px 30px;         /* Padding inside the button */
+    border: none;               /* No border */
+    border-radius: 30px;        /* Rounded corners */
+    cursor: pointer;           /* Pointer cursor on hover */
+    transition: all 0.3s ease;  /* Smooth transition */
+    text-align: center;         /* Text alignment */
+    display: inline-block;      /* Button appears inline */
+}
+
+.manager-button:hover {
+    background-color: #0056b3;  /* Darker blue on hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);  /* Add shadow effect on hover */
+    transform: translateY(-2px); /* Lift the button slightly */
+}
+
+.manager-button:focus {
+    outline: none;  /* Remove focus outline for a cleaner look */
+}
+
+ .logout-container {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 1000; /* Ensures it stays on top of other elements */
+    }
+
+    .manager_logout-button {
+      background-color: #ff6347;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .manager_logout-button:hover {
+      background-color: #e55347;
+    }
+
+    .manager_logout-button i {
+      margin-right: 8px; /* Space between icon and text */
+    }
+
+  </style>
+</head>
+<body>
+  <h1>Manager Task Approval</h1>
+
+  <div class="form-container">
+    <form method="POST">
+      {% csrf_token %}
+      <label for="task_name">Task Name:</label>
+      <input type="text" id="task_name" name="task_name" required>
+
+      <label for="description">Description:</label>
+      <textarea id="description" name="description" required></textarea>
+
+      <label for="due_date">Due Date:</label>
+      <input type="date" id="due_date" name="due_date" required>
+
+      <label for="assigned_to">Assign To:</label>
+      <input type="text" id="assigned_to" name="assigned_to" placeholder="Enter employee name" required>
+
+      <button type="submit">Create Task</button>
+    </form>
+
+    <!-- Button to view/edit/delete tasks -->
+    <form method="GET" action="{% url 'employee_task_list' %}">
+      <button type="submit" class="task-list-button">View/Edit/Delete Task List</button>
+    </form>
+ <p>
+    <button onclick="window.location.href='{% url 'manager' %}'" class="manager-button">Approve Employee Registration</button>
+</p>
+
+  </div>
+  <div class="logout-container">
+    <a href="{% url 'manager_logout' %}">
+      <button class="manager_logout-button">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </a>
+  </div>
+</body>
+</html>

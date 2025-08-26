@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Approval</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+            max-width: 800px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .action-buttons a {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 0 5px;
+            font-size: 14px;
+            text-decoration: none;
+            border-radius: 4px;
+            color: #fff;
+        }
+
+        .approve-button {
+            background-color: #28a745;
+        }
+
+        .reject-button {
+            background-color: #dc3545;
+        }
+
+        .delete-button {
+            background-color: #6c757d;
+        }
+
+        .action-buttons a:hover {
+            opacity: 0.8;
+        }
+
+        /* Styling for buttons */
+.approved-button, .rejected-button {
+    text-decoration: none; /* Remove underline */
+}
+
+.btn {
+    background-color: #007bff;  /* Blue background */
+    color: white;               /* White text */
+    font-size: 16px;            /* Font size */
+    padding: 12px 30px;         /* Padding inside the button */
+    border: none;               /* No border */
+    border-radius: 30px;        /* Rounded corners */
+    cursor: pointer;           /* Pointer cursor on hover */
+    width: auto;                /* Auto width to fit content */
+    transition: all 0.3s ease;  /* Smooth transition */
+    text-align: center;         /* Text alignment */
+    display: inline-block;      /* Button appears inline */
+    margin: 10px;               /* Spacing between buttons */
+}
+
+.btn:hover {
+    background-color: #0056b3;  /* Darker blue on hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);  /* Add shadow effect on hover */
+    transform: translateY(-2px); /* Lift the button slightly */
+}
+
+.btn:focus {
+    outline: none;  /* Remove focus outline for a cleaner look */
+}
+
+    </style>
+</head>
+<body>
+    <h1>Manager Approval</h1>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Emp ID</th>
+            <th>Username</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.Name }}</td>
+            <td>{{ user.Emp_id }}</td>
+            <td>{{ user.Username }}</td>
+            <td>{{ user.Status }}</td>
+            <td class="action-buttons">
+                <a href="/approve/{{ user.id }}" class="approve-button">Approve</a>
+                <a href="/reject/{{ user.id }}" class="reject-button">Reject</a>
+                <a href="/delete/{{ user.id }}" class="delete-button">Delete</a>
+            </td>
+        </tr>
+
+        {% endfor %}
+    </table>
+<!-- Approved Button -->
+<a href="{% url 'approved' %}" class="approved-button">
+    <button class="btn">Approved List</button>
+</a>
+
+<!-- Rejected Button -->
+<a href="{% url 'rejected' %}" class="rejected-button">
+    <button class="btn">Rejected List</button>
+</a>
+
+<a href="{% url 'dashboard' %}" class="dashboard-button">
+    <button class="btn">Back</button>
+</a>
+
+</body>
+</html>
